@@ -90,9 +90,10 @@ export interface ResumeStoreContextValue {
   resetTheme: () => void;
   updateCoverLetter: (patch: Partial<CoverLetterData>) => void;
 
-  // JSON Import / Export
+  // JSON & Document Import / Export
   exportResumeJson: () => string;
   importResumeJson: (jsonText: string) => { ok: boolean; error?: string };
+  importParsedResume: (parsed: ResumeData, mode: 'overwrite' | 'new') => void;
 }
 
 const ResumeStoreContext = createContext<ResumeStoreContextValue | null>(null);
@@ -367,6 +368,84 @@ export const ResumeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   }, []);
 
+  const importParsedResume = useCallback(
+    (parsed: ResumeData, mode: 'overwrite' | 'new') => {
+      const genericNames = new Set([
+        '',
+        '新简历',
+        '未命名简历',
+        '导入的简历',
+        '解析的简历',
+        '导入简历',
+        'imported resume',
+        'untitled resume',
+      ]);
+
+      const cloned = cloneData(parsed);
+
+      if (mode === 'overwrite') {
+        updateActiveResume((current) => {
+          const parsedName = cloned.name?.trim() || '';
+          const isGeneric = genericNames.has(parsedName.toLowerCase());
+          const resolvedName = !isGeneric ? parsedName : current.name;
+          const base = createEmptyResume(resolvedName);
+          return {
+            ...base,
+            ...cloned,
+            id: current.id,
+            name: resolvedName,
+            personalInfo: {
+              ...base.personalInfo,
+              ...(cloned.personalInfo ?? {}),
+            },
+            sectionOrder: cloned.sectionOrder?.length
+              ? cloned.sectionOrder
+              : DEFAULT_SECTION_ORDER,
+            hiddenSections: Array.isArray(cloned.hiddenSections)
+              ? cloned.hiddenSections
+              : [],
+            updatedAt: new Date().toISOString(),
+          };
+        });
+        return;
+      }
+
+      const rawName = cloned.name?.trim() || '';
+      const resolvedNewName =
+        rawName && !genericNames.has(rawName.toLowerCase())
+          ? rawName
+          : cloned.personalInfo?.fullName?.trim()
+            ? `${cloned.personalInfo.fullName.trim()} - 导入简历`
+            : '导入的简历';
+      const base = createEmptyResume(resolvedNewName);
+      const newResume: ResumeData = {
+        ...base,
+        ...cloned,
+        id: `resume-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: resolvedNewName,
+        personalInfo: {
+          ...base.personalInfo,
+          ...(cloned.personalInfo ?? {}),
+        },
+        sectionOrder: cloned.sectionOrder?.length
+          ? cloned.sectionOrder
+          : DEFAULT_SECTION_ORDER,
+        hiddenSections: Array.isArray(cloned.hiddenSections)
+          ? cloned.hiddenSections
+          : [],
+        updatedAt: new Date().toISOString(),
+      };
+
+      setState((prev) => ({
+        ...prev,
+        resumes: [newResume, ...prev.resumes],
+        activeResumeId: newResume.id,
+      }));
+      setHistory([]);
+    },
+    [updateActiveResume]
+  );
+
   const value: ResumeStoreContextValue = {
     resumes: state.resumes,
     activeResumeId: state.activeResumeId,
@@ -391,6 +470,7 @@ export const ResumeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     updateCoverLetter,
     exportResumeJson,
     importResumeJson,
+    importParsedResume,
   };
 
   return React.createElement(ResumeStoreContext.Provider, { value }, children);

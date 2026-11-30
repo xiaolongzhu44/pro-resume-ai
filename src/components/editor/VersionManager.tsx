@@ -9,10 +9,12 @@ import {
   Download,
   Upload,
   FileText,
+  FileUp,
   RotateCcw,
 } from 'lucide-react';
 import { useResumeStore } from '../../store/useResumeStore';
 import { SAMPLE_RESUMES } from '../../data/sampleResumes';
+import { ResumeImportModal } from '../premium/ResumeImportModal';
 
 export const VersionManager: React.FC = () => {
   const {
@@ -33,6 +35,7 @@ export const VersionManager: React.FC = () => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
   const [importStatus, setImportStatus] = useState<{ ok: boolean; message: string } | null>(null);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleCreate = () => {
@@ -81,6 +84,31 @@ export const VersionManager: React.FC = () => {
 
   return (
     <div className="space-y-5">
+      {/* Smart Document Import (Word / PDF / Image) */}
+      <div className="rounded-xl border border-blue-200 bg-linear-to-br from-blue-50/80 to-indigo-50/50 p-3.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center gap-1.5">
+              <FileUp className="h-4 w-4 text-blue-600" />
+              <h4 className="text-xs font-semibold text-slate-900">
+                导入现有简历文件 (Word / PDF / 图片)
+              </h4>
+            </div>
+            <p className="text-[11px] leading-relaxed text-slate-600">
+              自动提取 `.docx`、`.pdf` 或图片 OCR 内容，智能拆分为个人信息、工作/项目经历、教育背景与技能模块并一键填入。
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsImportOpen(true)}
+          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-blue-700"
+        >
+          <FileUp className="h-3.5 w-3.5" />
+          <span>上传 Word / PDF / 图片简历</span>
+        </button>
+      </div>
+
       {/* Create New */}
       <div className="space-y-2">
         <h4 className="text-xs font-semibold text-slate-700">新建简历版本</h4>
@@ -290,6 +318,11 @@ export const VersionManager: React.FC = () => {
           </p>
         )}
       </div>
+
+      <ResumeImportModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+      />
     </div>
   );
 };

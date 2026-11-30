@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   FileText,
+  FileUp,
   Mail,
   PanelRightClose,
   PanelRightOpen,
@@ -14,6 +15,7 @@ import { AiEnhanceModal } from './components/premium/AiEnhanceModal';
 import { AtsAuditPanel } from './components/premium/AtsAuditPanel';
 import { CoverLetterModal } from './components/premium/CoverLetterModal';
 import { JdMatcherPanel } from './components/premium/JdMatcherPanel';
+import { ResumeImportModal } from './components/premium/ResumeImportModal';
 import { useResumeStore } from './store/useResumeStore';
 import { analyzeResumeAts } from './utils/atsAnalyzer';
 
@@ -33,6 +35,7 @@ export default function App() {
   const [proTab, setProTab] = useState<ProTab>('ats');
   const [mobilePane, setMobilePane] = useState<MobilePane>('editor');
   const [isCoverLetterOpen, setIsCoverLetterOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
 
   const [aiModal, setAiModal] = useState<AiModalState>({
     isOpen: false,
@@ -83,6 +86,9 @@ export default function App() {
                 <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-600">
                   PRO
                 </span>
+                <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                  v1.10
+                </span>
               </div>
               <p className="hidden text-[11px] text-slate-500 sm:block">智能简历生成器</p>
             </div>
@@ -112,6 +118,17 @@ export default function App() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          {/* Import Resume Button (Word / PDF / Image) */}
+          <button
+            type="button"
+            onClick={() => setIsImportOpen(true)}
+            className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-blue-700"
+            title="支持导入 Word (.docx)、PDF 或图片简历并自动解析填入"
+          >
+            <FileUp className="h-3.5 w-3.5" />
+            <span>导入简历</span>
+          </button>
+
           {/* Live ATS Score Pill */}
           <button
             type="button"
@@ -283,6 +300,11 @@ export default function App() {
       <CoverLetterModal
         isOpen={isCoverLetterOpen}
         onClose={() => setIsCoverLetterOpen(false)}
+      />
+
+      <ResumeImportModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
       />
     </div>
   );
