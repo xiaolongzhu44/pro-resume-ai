@@ -1,5 +1,11 @@
 # ProResume AI (`v1.10`) — 智能简历生成器
 
+> [!TIP]
+> **Windows 独立便携版直接下载 / Direct Windows Portable `.exe` Download (No Install Required):**
+> - **Direct `.exe` Download / 直接下载：** [ProResume-AI-Portable.exe](https://github.com/xiaolongzhu44/pro-resume-ai/releases/download/v1.1.0/ProResume-AI-Portable.exe) (Windows x64, `125.57 MiB` / `131,667,980` bytes)
+> - **GitHub Releases / 版本页面：** [v1.1.0 Release](https://github.com/xiaolongzhu44/pro-resume-ai/releases/tag/v1.1.0) · [All Releases](https://github.com/xiaolongzhu44/pro-resume-ai/releases)
+> - **SHA256:** `A1D7BD1222055418B61AE9B13F31B2ECEE7C20C5BB23214C602A6196DFC15BAD`
+
 **ProResume AI** 是一款面向求职者的现代化智能简历构建器（支持中文与英文简历），集成 **Word / PDF / 图片 OCR 智能导入与自动填入**、**ATS 兼容性评分**、**JD 关键词匹配**、**AI STAR 法则改写**、**多模板与主题定制**、**一页自适应排版**、**求职信生成** 以及 **无水印 A4 PDF 导出** 等核心商业级功能，并支持打包为 Windows 独立桌面应用（`.exe`）。
 
 **ProResume AI** is a modern, full-featured resume builder designed for job seekers (supporting both Chinese and English resumes). It includes **Smart Resume Import & Auto-Fill (Word `.docx` / PDF `.pdf` / Image OCR)**, **ATS Compatibility Scoring**, **JD Keyword Matching**, **AI STAR Bullet Rewriting**, **Premium Templates & Theme Customization**, **One-Page Auto-Fit**, **Cover Letter Generation**, and **Watermark-Free A4 PDF Export**, packaged as both a web app and a standalone Windows desktop `.exe`.
